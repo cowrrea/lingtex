@@ -1,0 +1,76 @@
+\documentclass[
+    article,
+    page=letterpaper, 
+    margin=1in,
+    fontsize=12pt
+]{lingtex}
+
+%%% packages / references
+\usepackage{lingtex-tools}
+\addbibresource{references.bib}
+
+%%% document information
+\title{The \texttt{lingtex} class and \texttt{lingtex-tools} package}
+\author{Gabriel Correa (gbcorrea@umass.edu)}
+\date{November 6, 2025}
+
+%%%% BEGIN DOCUMENT
+\begin{document}
+\maketitle
+
+%===================================
+%===================================
+\section{\texttt{lingtex}: class for linguistics documents}
+\label{sec:lingtex}
+
+\texttt{lingtex} is a \LaTeX class designed to typeset various types of linguistics documents.
+It currently supports three main document types, which are defined as an argument to the class definition: \emph{article}, \emph{handout}, and \emph{book}.
+To create a \texttt{lingtex} document with all default options, simply use:
+
+\begin{verbatim}
+    \documentclass{lingtex}
+\end{verbatim}
+
+%===================================
+\subsection{Document types}
+
+To set up the document type, include it as an argument of the \texttt{lingtex} class with the syntax below:
+
+\begin{verbatim}
+    \documentclass[type]{lingtex}
+\end{verbatim}
+
+\begin{description}
+    \item[article] This is default document type. It creates a document with a single column in portrait mode and loads the \texttt{scrartcl} class from the \texttt{KOMA-Script} bundle (very similar to the base \LaTeX \texttt{article} class)
+    \item[handout] This has the same properties as the \texttt{scrartcl} but by default it creates a document with two columns in landscape mode and includes a header on subsequent pages containg the author's name and the date. \textcolor{red}{\textbf{Known issue:} for this type, the \texttt{author} macro must be defined as a single line text, it will not work if there is a line break}
+    \item[book] This loads the \texttt{scrbook} class from the \texttt{KOMA-Script} bundle. It is intended for longer manuscripts since it includes a separate titlepage and chapters 
+\end{description}
+
+%===================================
+\subsection{Other class options}
+
+The remaining class options can be specified using the syntax below; there's no need to include the option if you want its default value.
+Make sure to separate all arguments with a commam too!
+
+\begin{verbatim}
+    \documentclass[option1=..., option2=...]{lingtex}
+\end{verbatim}
+
+\begin{description}
+    \item[page] The default is \texttt{letterpaper}
+    \item[margin] The default is \texttt{1in} 
+    \item[fontsize] The default is \texttt{12pt}
+    \item[doublespacing] The default is \texttt{false}. If you want doublespacing, include either \texttt{doublespacing} or \texttt{doublespacing=true} to the list of arguments
+    \item[landscape] The default is \texttt{false}. This is turned on by default in the \texttt{handout} type
+    \item[twocolumn] The default is \texttt{false}. This is turned on by default in the \texttt{handout} type
+\end{description}
+
+%===================================
+%===================================
+\section{\texttt{lingtex-tools}: macros for linguistics documents}
+\label{sec:lingtex-tools}
+
+
+
+\end{document}
+%%%
