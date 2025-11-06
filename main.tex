@@ -1,0 +1,41 @@
+\documentclass[
+    article, % <-- can be changed to: handout, book
+    page=letterpaper, 
+    margin=1in,
+    fontsize=12pt,
+    % doublespacing % <-- uncomment this line if you want doublespacing
+]{lingtex} % load lingtex class (custom formatting)
+
+%%% packages / references
+\usepackage{lingtex-tools} % load lingtex-tools package (custom macros)
+\addbibresource{sample-references.bib} % <-- change this to the name of your bibliography file
+
+%%% document information
+\title{My linguistics paper}
+\author{Very Important Linguist}
+\date{\today}
+
+%%% BEGIN DOCUMENT
+\begin{document}
+\maketitle % typeset title info.
+
+\section{This is a section}
+
+See the footnote for the list of abbreviations.\footnote{\printglossaries}
+
+\subsection{This is a subsection}
+
+I can refer to the example in \Next below like this.
+Or I can also refer to \xref{ex:icelandic1} like this, or call it \cref{ex:icelandic1} if I want to be fancy!
+
+\begin{exe}
+    \ex{
+        \gll Strákarnir voru kitlaiðr. \\
+                the.boys.M.PL.NOM were tickled.M.PL.NOM \\ 
+        \glt `The boys were tickled.'}\jambox{\autocite[115]{bobaljikIcelandicControlNot2009}
+        }\label{ex:icelandic1}
+\end{exe}
+
+
+\printbibliography % print list of references
+\end{document}
