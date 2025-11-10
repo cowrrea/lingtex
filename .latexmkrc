@@ -6,7 +6,7 @@
 # include this file in the same folder as your latex main file
 # to run: use latexmk (in the terminal: latexmk filename.tex)
 
-# $silent = 1; # silent mode (DISABLED)
+# $silent = 1; # silent mode
 $pdf_mode = 5; # using xelatex as default engine
 $postscript_mode = $dvi_mode = 0; # no dvi output
 

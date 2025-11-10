@@ -1,23 +1,22 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%   lingtex class for linguistics papers
-%   Gabriel Correa (gbcorrea@umass.edu) 
-%   v0.2 -- October 30, 2025
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% lingtex class for linguistics papers
+% Gabriel Correa (gbcorrea@umass.edu) 
+% v2.0 -- November 9, 2025
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{lingtex}[2025-11-06 LingTex class for linguist(ic)s]
+\ProvidesClass{lingtex}[2025-11-09 LingTex class for linguist(ic)s]
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%   REQUIRED INITIAL PACKAGES
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{ifxetex} % throw error if xelatex is not used
+\ifxetex\else\ClassError{lingtex}{Please use XeLaTeX!}{}\fi
 
-\RequirePackage[]{silence} % disables warnings with package 'silence'
+% initial packages
+
+\RequirePackage[]{silence} 
 \WarningFilter{todonotes}{The length} % disables marginparwidth warning from todonotes
 \WarningFilter{glossaries}{No} % disables no glossaries warning from glossaries (=leipzig)
 
 \RequirePackage{etoolbox} 
 \RequirePackage{xspace} % adds automatic spacing after macros
-\RequirePackage{blindtext} % for testing purposes // provides \blindtext
+\RequirePackage{blindtext}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   Default values / Conditionals & ...
@@ -112,21 +111,18 @@
 % \fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%   FONTS -- using XeLaTeX
+%   FONTS/MATH SYMBOLS
 %   Libertinus, Libertinus-Math (serif)
-%   !!! important -- must be loaded after the class 
+%   important: fonts must be loaded after the class is loaded
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\RequirePackage{ifxetex} % provides \ifxetex conditional
-\ifxetex\else\ClassError{lingtex}{Please use XeLaTeX!}{}\fi
-
-\RequirePackage{amssymb} % typesetting of mathematical formulas and symbols
-\RequirePackage{amsmath} % both must be loaded before other font packages
-\RequirePackage{stmaryrd} % includes \llbracket and \rrbracket (semantic denotations)
 % \RequirePackage{mathtools} % TODO: test this for \DeclarePairedDelimiter\denote\llbracket\rrbracket
+\RequirePackage{stmaryrd} % includes \llbracket and \rrbracket (semantic denotations)
+\RequirePackage{amssymb}
 
 \RequirePackage{fontspec} % provides \setmainfont
 \RequirePackage{unicode-math} % provides \setmathfont
+
 \setmathfont{LibertinusMath-Regular.otf}
 \setmainfont[ % copied from: langscibook.cls
     Ligatures={TeX,Common},
